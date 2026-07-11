@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python
+cachedir: .pytest_cache
+rootdir: /home/claude/rl-news-recommender
+collecting ... collected 11 items
+
+test_convergence.py::TestQValueConvergence::test_optimal_arm_q_values_close_to_true_probabilities PASSED [  9%]
+test_convergence.py::TestQValueConvergence::test_mean_q_error_across_seeds_below_tight_tolerance PASSED [ 18%]
+test_convergence.py::TestOptimalArmRecovery::test_policy_recovers_true_best_domain_for_every_archetype PASSED [ 27%]
+test_convergence.py::TestBaselineDominance::test_agent_beats_greedy_by_required_margin_on_mean PASSED [ 36%]
+test_convergence.py::TestBaselineDominance::test_agent_beats_greedy_in_every_seed PASSED [ 45%]
+test_convergence.py::TestBaselineDominance::test_agent_beats_random_by_calculated_margin PASSED [ 54%]
+test_convergence.py::TestBaselineDominance::test_agent_ctr_within_noise_of_oracle_ceiling PASSED [ 63%]
+test_convergence.py::TestEpsilonSchedule::test_epsilon_anneals_from_start_to_floor_over_budget PASSED [ 72%]
+test_convergence.py::TestEpsilonSchedule::test_epsilon_never_below_floor PASSED [ 81%]
+test_convergence.py::TestMultiSeedStability::test_ctr_std_across_seeds_is_small PASSED [ 90%]
+test_convergence.py::TestMultiSeedStability::test_q_tables_agree_across_seeds PASSED [100%]
+
+============================= 11 passed in 15.59s ==============================

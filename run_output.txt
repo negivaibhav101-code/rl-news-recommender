@@ -1,0 +1,32 @@
+==============================================================================
+RL NEWS RECOMMENDER — MULTI-SEED TRAINING & EVALUATION
+==============================================================================
+Domains (N=5): Tech, Sports, Politics, Entertainment, Science
+Archetypes:      Tech Enthusiast, Sports Fan, Politics Junkie
+Training:        5,000 episodes x 10 steps, epsilon 1.00 -> 0.05 (exp. anneal)
+Evaluation:      1,000 held-out episodes, frozen greedy policy
+Seeds:           [0, 1, 2, 3, 4]
+Oracle CTR:      0.7500   (theoretical ceiling: always pick the true best domain)
+Random E[CTR]:   0.2967   (theoretical floor: uniform recommendations)
+------------------------------------------------------------------------------
+Seed | Q-Learn CTR | Greedy CTR | Random CTR | Arm Recovery | mean|Q-p*|
+------------------------------------------------------------------------
+   0 |      0.7476 |     0.5070 |     0.2931 | 3/3 archetypes |     0.0031
+   1 |      0.7498 |     0.4096 |     0.2959 | 3/3 archetypes |     0.0014
+   2 |      0.7514 |     0.2511 |     0.2982 | 3/3 archetypes |     0.0035
+   3 |      0.7495 |     0.5273 |     0.2927 | 3/3 archetypes |     0.0027
+   4 |      0.7561 |     0.3670 |     0.2963 | 3/3 archetypes |     0.0036
+------------------------------------------------------------------------
+MEAN |      0.7509 |     0.4124 |     0.2952
+ STD |      0.0032 |     0.1121 |     0.0023
+==============================================================================
+Q-learning vs Greedy:  +82.1% relative CTR lift
+Q-learning vs Random:  +154.3% relative CTR lift
+Gap to oracle ceiling: -0.0009 CTR (sampling noise; policy is exactly optimal in 5/5 seeds)
+==============================================================================
+
+Learned Q-table (seed 0) vs ground-truth click probabilities:
+Archetype          | Learned Q (per domain)                     | Policy vs Truth
+Tech Enthusiast    | 0.798  0.098  0.145  0.267  0.353          | Tech vs Tech  [MATCH]
+Sports Fan         | 0.147  0.751  0.105  0.302  0.097          | Sports vs Sports  [MATCH]
+Politics Junkie    | 0.206  0.097  0.707  0.141  0.231          | Politics vs Politics  [MATCH]
