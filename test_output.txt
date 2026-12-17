@@ -1,7 +1,7 @@
 ============================= test session starts ==============================
-platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python
+platform darwin -- Python 3.12.7, pytest-9.1.1, pluggy-1.6.0 -- /Users/vaibhavnegi/Downloads/rl-news-recommender/venv/bin/python
 cachedir: .pytest_cache
-rootdir: /home/claude/rl-news-recommender
+rootdir: /Users/vaibhavnegi/Downloads/rl-news-recommender
 collecting ... collected 11 items
 
 test_convergence.py::TestQValueConvergence::test_optimal_arm_q_values_close_to_true_probabilities PASSED [  9%]
@@ -16,4 +16,4 @@ test_convergence.py::TestEpsilonSchedule::test_epsilon_never_below_floor PASSED 
 test_convergence.py::TestMultiSeedStability::test_ctr_std_across_seeds_is_small PASSED [ 90%]
 test_convergence.py::TestMultiSeedStability::test_q_tables_agree_across_seeds PASSED [100%]
 
-============================= 11 passed in 15.59s ==============================
+============================== 11 passed in 3.33s ==============================
